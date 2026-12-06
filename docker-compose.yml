@@ -1,0 +1,13 @@
+services:
+    svelte:
+        image: node:20-alpine
+        working_dir: /app
+        ports:
+            - "5173:5173"
+        volumes:
+            - .:/app
+            - node_modules:/app/node_modules
+        command: sh -c "npm install && npm run dev -- --host"
+
+volumes:
+    node_modules:

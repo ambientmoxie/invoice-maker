@@ -1,0 +1,19 @@
+// "Areal" = ABC Areal for text, ABC Areal Mono for digits only (unicode-range
+// picks the face per character). Only 400 and 700 are used in the app.
+$dir: "../assets/fonts/ABCAreal";
+
+@each $weight, $name in (400: "Regular", 700: "Bold") {
+    @font-face {
+        font-family: "Areal";
+        src: url("#{$dir}/ABC Areal/WOFF2/ABCAreal-#{$name}.woff2") format("woff2");
+        font-weight: $weight;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Areal";
+        src: url("#{$dir}/ABC Areal Mono/WOFF2/ABCArealMono-#{$name}.woff2") format("woff2");
+        font-weight: $weight;
+        font-display: swap;
+        unicode-range: U+0030-0039;
+    }
+}

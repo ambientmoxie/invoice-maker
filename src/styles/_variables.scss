@@ -1,0 +1,35 @@
+// Design tokens. Only what something uses today.
+
+// ---------- Typography ----------
+$font-ui: "Areal", sans-serif; // editor chrome
+$font-doc: "Areal", sans-serif; // the printed document
+
+// Root is 62.5% (see _reset.scss), so 1rem = 10px.
+$ui-font-size: 1.2rem; // 12px
+
+// ---------- Color ----------
+$c-text: #000;
+$c-muted: #000; // placeholders
+$c-border: #000; // the on-screen page outline
+
+// ---------- Metrics: UI ----------
+$control-height: 4.4rem; // 44px, one input row
+
+// A bordered single-line field: one 1.3 line + 0.3rem padding and 1px border
+// on each side. em, not rem, so it follows the field's own font size. Fixed
+// rather than content-driven: a date input's native chrome is taller than text.
+$field-height: calc(1.3em + 0.6rem + 2px);
+
+// ---------- Metrics: document ----------
+// mm, not rem: the page is an absolute physical size, immune to the root font
+// size, so the preview maps 1:1 onto the printed sheet.
+$page-width: 210mm;
+$page-height: 297mm;
+$page-padding: 12mm;
+$page-gutter: 10mm; // gap of the 8-column document grid
+$doc-font-size: 13px; // px, not rem. See above.
+$doc-line-height: 1.5;
+
+// The document has its own greys: it is read on paper.
+$c-doc-rule: rgb(145, 145, 145); // dashed separators, legal text
+$c-doc-note: rgb(80, 80, 80);

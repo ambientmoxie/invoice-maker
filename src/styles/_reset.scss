@@ -1,0 +1,83 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+// Hide every scrollbar while leaving the elements scrollable. Not
+// `overflow: hidden`, which would make overflowing content unreachable.
+* {
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // legacy Edge
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari
+  }
+}
+
+// The 62.5% trick: 1rem = 10px. A percentage, not a px value, so it still
+// scales with the user's own browser font-size setting.
+html {
+  font-size: 62.5%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+// Undo the 62.5% for actual text: without this, everything inherits 10px.
+body {
+  font-family: $font-ui;
+  font-size: $ui-font-size;
+  color: $c-text;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100%;
+}
+
+// Form controls don't inherit type styles by default.
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+// Textareas grow with their content. Firefox ignores `field-sizing` and falls
+// back to the default two-row height, floored by min-height, which won't grow.
+textarea {
+  field-sizing: content;
+  min-height: $control-height;
+
+  resize: none; // the content decides the height, not a drag handle
+  display: block; // no inline-baseline gap under the box
+  overflow: hidden;
+}
+
+// No native focus ring. This is the only cue a keyboard user has for where
+// they are, so a replacement focus style belongs here, not per-component.
+input,
+select,
+textarea {
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+input[type="checkbox"], input[type="radio"]{
+  margin-right: 0.3rem;
+}

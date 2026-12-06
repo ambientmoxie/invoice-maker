@@ -1,0 +1,6 @@
+// Global entry stylesheet, imported once from src/main.js. Only partials that
+// emit CSS belong here. `variables` emits nothing: each file @use's it itself.
+
+@use "fonts";
+@use "reset";
+@use "print";

@@ -1,0 +1,6 @@
+{
+  "from": "Your name\nWhat you do\nAddress line 1\nAddress line 2\nSiret : 000 000 000 00000\nTVA : FR00000000000",
+  "paymentInfo": "Banque : Your bank\nBIC : XXXXXXXX\nIBAN : FR76 0000 0000 0000 0000 0000 000",
+  "dailyRate": 400,
+  "notes": "Téléphone : 00.00.00.00.00\nSite internet : example.com\nAdresse email : you@example.com"
+}
