@@ -5,6 +5,7 @@
 
 <EditorAside />
 <DocumentSection />
+<p class="mobile-notice">This app is not available on mobile. <br/> Please use a desktop browser.</p>
 
 <style lang="scss">
     :global(#app) {
@@ -13,6 +14,29 @@
         display: grid;
         grid-template-columns: auto 1fr;
         background-color: white;
+    }
+
+    .mobile-notice {
+        display: none;
+    }
+
+    // shortcut: width-based, so a narrow desktop window gets the notice too.
+    @media screen and (max-width: 48rem) {
+        :global(#app) {
+            display: grid;
+            grid-template-columns: 1fr;
+            place-items: center;
+        }
+
+        :global(#app > :not(.mobile-notice)) {
+            display: none;
+        }
+
+        .mobile-notice {
+            display: block;
+            padding: 1.5rem;
+            text-align: center;
+        }
     }
 
     @media print {

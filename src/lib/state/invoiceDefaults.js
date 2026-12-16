@@ -16,7 +16,9 @@ function today() {
 // when a middle row is removed.
 export function makeItem() {
     return {
-        id: crypto.randomUUID(),
+        // Not crypto.randomUUID(): it only exists on https/localhost, so the app
+        // crashed when opened from a LAN IP. Only needs to be unique per list.
+        id: Math.random().toString(36).slice(2),
         description: "",
         duration: "",
         unitPrice: 0,

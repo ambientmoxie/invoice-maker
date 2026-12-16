@@ -17,7 +17,7 @@ export function normalizeInvoice(data) {
     invoice.items =
         Array.isArray(invoice.items) && invoice.items.length
             ? invoice.items.map((item) => ({
-                  id: item?.id ?? crypto.randomUUID(),
+                  id: item?.id ?? makeItem().id,
                   description: item?.description ?? "",
                   duration: item?.duration ?? "",
                   unitPrice: Number(item?.unitPrice ?? 0),
